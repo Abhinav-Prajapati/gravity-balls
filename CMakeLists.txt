@@ -35,7 +35,7 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(gravity-balls gravity-balls.c )
+add_executable(gravity-balls gravity-balls.c  ssd1306.c )
 
 pico_set_program_name(gravity-balls "gravity-balls")
 pico_set_program_version(gravity-balls "0.1")
@@ -52,7 +52,6 @@ target_link_libraries(gravity-balls
 target_include_directories(gravity-balls PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
 )
-
 # Add any user requested libraries
 target_link_libraries(gravity-balls 
         hardware_i2c
