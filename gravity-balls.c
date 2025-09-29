@@ -3,6 +3,7 @@
 #include <math.h> // Required for atan, sqrt, and powf
 #include "pico/stdlib.h"
 #include "hardware/i2c.h"
+#include "ssd1306.h"
 
 // --- MPU6050 Configuration ---
 #define I2C_PORT i2c1
@@ -142,6 +143,14 @@ int main()
 
     int16_t accel_raw[3];
     int16_t gyro_raw[3];
+
+    ssd1306_t disp;
+    disp.external_vcc = false;
+    ssd1306_init(&disp, 128, 64, 0x3C, i2c1);
+
+    ssd1306_clear(&disp);
+    ssd1306_draw_line(&disp, 0, 10, 127, 40);
+    ssd1306_show(&disp);
 
     while (1)
     {
